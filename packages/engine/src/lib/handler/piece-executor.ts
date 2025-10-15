@@ -84,7 +84,7 @@ const executeAction: ActionHandler<PieceAction> = async ({ action, executionStat
         }
         const context: ActionContext = {
             executionType: isPaused ? ExecutionType.RESUME : ExecutionType.BEGIN,
-            resumePayload: constants.resumePayload!,
+            resumePayload: constants.resumePayload ?? undefined,
             store: createContextStore({
                 apiUrl: constants.internalApiUrl,
                 prefix: '',

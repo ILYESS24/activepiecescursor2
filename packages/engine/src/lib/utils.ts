@@ -23,7 +23,7 @@ export const utils = {
     async walk(dirPath: string): Promise<FileEntry[]> {
         const entries: FileEntry[] = []
 
-        async function walkRecursive(currentPath: string) {
+        async function walkRecursive(currentPath: string): Promise<void> {
             try {
                 const items = await fs.readdir(currentPath, { withFileTypes: true })
 
@@ -68,7 +68,7 @@ export const utils = {
     },
     createConnectionManager(params: CreateConnectionManagerParams): ConnectionsManager {
         return {
-            get: async (key: string) => {
+            get: async (key: string): Promise<AppConnection> => {
                 try {
                     const { projectId, engineToken, apiUrl, target } = params
                     const connection = await createConnectionService({ projectId, engineToken, apiUrl }).obtain(key)

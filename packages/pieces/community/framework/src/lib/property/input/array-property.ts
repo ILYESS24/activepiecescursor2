@@ -35,9 +35,9 @@ export type ArraySubProps<R extends boolean> = Record<
     string,
     | ShortTextProperty<R>
     | LongTextProperty<R>
-    | StaticDropdownProperty<any, R>
-    | MultiSelectDropdownProperty<any, R>
-    | StaticMultiSelectDropdownProperty<any, R>
+    | StaticDropdownProperty<Record<string, unknown>, R>
+    | MultiSelectDropdownProperty<Record<string, unknown>, R>
+    | StaticMultiSelectDropdownProperty<Record<string, unknown>, R>
     | CheckboxProperty<R>
     | NumberProperty<R>
     | FileProperty<R>

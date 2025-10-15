@@ -14,7 +14,7 @@ type PropsResolverParams = {
     apiUrl: string
 }
 
-export const createPropsResolver = ({ engineToken, projectId, apiUrl }: PropsResolverParams) => {
+export const createPropsResolver = ({ engineToken, projectId, apiUrl }: PropsResolverParams): PropsResolver => {
     return {
         resolve: async <T = unknown>(params: ResolveInputParams): Promise<ResolveResult<T>> => {
             const { unresolvedInput, executionState } = params
@@ -54,7 +54,7 @@ export const createPropsResolver = ({ engineToken, projectId, apiUrl }: PropsRes
 }
 
 const mergeFlattenedKeysArraysIntoOneArray = async (token: string, partsThatNeedResolving: string[],
-    resolveOptions: Pick<ResolveInputInternalParams, 'engineToken' | 'projectId' | 'apiUrl' | 'currentState' | 'censoredInput'>) => {
+    resolveOptions: Pick<ResolveInputInternalParams, 'engineToken' | 'projectId' | 'apiUrl' | 'currentState' | 'censoredInput'>): Promise<unknown> => {
     const resolvedValues: Record<string, unknown> = {}
     let longestResultLength = 0
     for (const tokenPart of partsThatNeedResolving) {

@@ -74,7 +74,7 @@ export const pieceLoader = {
         }
     },
 
-    getPropOrThrow: async ({ params, pieceSource }: GetPropParams) => {
+    getPropOrThrow: async ({ params, pieceSource }: GetPropParams): Promise<InputProperty> => {
         const { piece: piecePackage, actionOrTriggerName, propertyName } = params
 
         const piece = await pieceLoader.loadPieceOrThrow({ pieceName: piecePackage.pieceName, pieceVersion: piecePackage.pieceVersion, pieceSource })
@@ -109,7 +109,7 @@ export const pieceLoader = {
         return prop
     },
 
-    getPackageAlias: ({ pieceName, pieceVersion, pieceSource }: GetPackageAliasParams) => {
+    getPackageAlias: ({ pieceName, pieceVersion, pieceSource }: GetPackageAliasParams): string => {
         if (pieceSource.trim() === 'FILE') {
             return pieceName
         }

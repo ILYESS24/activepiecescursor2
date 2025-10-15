@@ -13,9 +13,9 @@ function _deleteBranch(flowVersion: FlowVersion, request: DeleteBranchRequest): 
             ...routerAction,
             settings: {
                 ...routerAction.settings,
-                branches: routerAction.settings.branches.filter((_, index) => index !== request.branchIndex),
+                branches: routerAction.settings.branches.filter((_: unknown, index: number) => index !== request.branchIndex),
             },
-            children: routerAction.children.filter((_, index) => index !== request.branchIndex),
+            children: routerAction.children.filter((_: unknown, index: number) => index !== request.branchIndex),
         }
     })
 }

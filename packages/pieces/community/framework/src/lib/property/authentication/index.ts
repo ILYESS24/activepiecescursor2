@@ -13,7 +13,7 @@ export const PieceAuthProperty = Type.Union([
   SecretTextProperty,
 ])
 
-export type PieceAuthProperty = BasicAuthProperty | CustomAuthProperty<any> | OAuth2Property<any> | SecretTextProperty<boolean>;
+export type PieceAuthProperty = BasicAuthProperty | CustomAuthProperty<Record<string, unknown>> | OAuth2Property<Record<string, unknown>> | SecretTextProperty<boolean>;
 
 type AuthProperties<T> = Omit<Properties<T>, 'displayName'>;
 

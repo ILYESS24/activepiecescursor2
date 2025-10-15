@@ -17,8 +17,8 @@ export const Table = Type.Object({
     name: Type.String(),
     projectId: Type.String(),
     externalId: Type.String(),
-    status: NullableEnum(Type.Enum(TableAutomationStatus)),
-    trigger: NullableEnum(Type.Enum(TableAutomationTrigger)),
+    status: Nullable(Type.Enum(TableAutomationStatus)),
+    trigger: Nullable(Type.Enum(TableAutomationTrigger)),
 })
 
 export type Table = Static<typeof Table>

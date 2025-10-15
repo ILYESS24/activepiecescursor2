@@ -39,8 +39,8 @@ export const progressService = {
                 return
             }
 
-            lastScheduledUpdateId = setTimeout(async () => {
-                await sendUpdateRunRequest(params)
+            lastScheduledUpdateId = setTimeout(() => {
+                sendUpdateRunRequest(params).catch(console.error)
             }, DEBOUNCE_THRESHOLD)
         })
     },
@@ -57,7 +57,7 @@ export const progressService = {
     createOutputContext: (params: CreateOutputContextParams): OutputContext => {
         const { engineConstants, flowExecutorContext, stepName, stepOutput } = params
         return {
-            update: async (params: { data: unknown }) => {
+            update: async (params: { data: unknown }): Promise<void> => {
                 await sendUpdateRunRequest({
                     engineConstants,
                     flowExecutorContext: flowExecutorContext.upsertStep(stepName, stepOutput.setOutput(params.data)),

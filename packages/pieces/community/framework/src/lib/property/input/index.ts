@@ -46,8 +46,8 @@ export type InputProperty =
   | LongTextProperty<boolean>
   | MarkDownProperty
   | CheckboxProperty<boolean>
-  | DropdownProperty<any, boolean>
-  | StaticDropdownProperty<any, boolean>
+  | DropdownProperty<Record<string, unknown>, boolean>
+  | StaticDropdownProperty<Record<string, unknown>, boolean>
   | NumberProperty<boolean>
   | ArrayProperty<boolean>
   | ObjectProperty<boolean>

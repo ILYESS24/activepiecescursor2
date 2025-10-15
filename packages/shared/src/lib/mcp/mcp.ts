@@ -35,7 +35,7 @@ export type McpToolMetadata = Static<typeof McpToolMetadata>
 
 
 export const mcpToolNaming = {
-    fixTool: (name: string, id: string, type: McpToolType) => {
+    fixTool: (name: string, id: string, type: McpToolType): string => {
         const prefixId = id.slice(0, 4)
         const spaceToReserve = prefixId.length + 1
         const baseName = name.replace(/[\s/@-]+/g, '_')
@@ -47,7 +47,7 @@ export const mcpToolNaming = {
             }
         }
     },
-    fixProperty: (schemaName: string) => {
+    fixProperty: (schemaName: string): string => {
         return schemaName.replace(/[\s/@-]+/g, '_')
     },
 }

@@ -1,4 +1,4 @@
-import { Static, Type } from '@sinclair/typebox'
+import { Static, Type, TObject, TUnion, TArray } from '@sinclair/typebox'
 import { VersionType } from '../../pieces'
 import { PropertySettings } from '../properties'
 import { SampleDataSetting } from '../sample-data'
@@ -183,7 +183,7 @@ const BranchOperatorSingleValueLiterals = [
     Type.Literal(BranchOperator.LIST_IS_NOT_EMPTY),
 ]
 
-const BranchTextConditionValid = (addMinLength: boolean) =>
+const BranchTextConditionValid = (addMinLength: boolean): TObject => 
     Type.Object({
         firstValue: Type.String(addMinLength ? { minLength: 1 } : {}),
         secondValue: Type.String(addMinLength ? { minLength: 1 } : {}),
@@ -191,27 +191,27 @@ const BranchTextConditionValid = (addMinLength: boolean) =>
         operator: Type.Optional(Type.Union(BranchOperatorTextLiterals)),
     })
 
-const BranchNumberConditionValid = (addMinLength: boolean) =>
+const BranchNumberConditionValid = (addMinLength: boolean): TObject =>
     Type.Object({
         firstValue: Type.String(addMinLength ? { minLength: 1 } : {}),
         secondValue: Type.String(addMinLength ? { minLength: 1 } : {}),
         operator: Type.Optional(Type.Union(BranchOperatorNumberLiterals)),
     })
 
-const BranchDateConditionValid = (addMinLength: boolean) =>
+const BranchDateConditionValid = (addMinLength: boolean): TObject =>
     Type.Object({
         firstValue: Type.String(addMinLength ? { minLength: 1 } : {}),
         secondValue: Type.String(addMinLength ? { minLength: 1 } : {}),
         operator: Type.Optional(Type.Union(BranchOperatorDateLiterals)),
     })
 
-const BranchSingleValueConditionValid = (addMinLength: boolean) =>
+const BranchSingleValueConditionValid = (addMinLength: boolean): TObject =>
     Type.Object({
         firstValue: Type.String(addMinLength ? { minLength: 1 } : {}),
         operator: Type.Optional(Type.Union(BranchOperatorSingleValueLiterals)),
     })
 
-const BranchConditionValid = (addMinLength: boolean) =>
+const BranchConditionValid = (addMinLength: boolean): TUnion =>
     Type.Union([
         BranchTextConditionValid(addMinLength),
         BranchNumberConditionValid(addMinLength),
@@ -242,7 +242,7 @@ export type BranchSingleValueCondition = Static<
 >
 
 
-export const RouterBranchesSchema = (addMinLength: boolean) =>
+export const RouterBranchesSchema = (addMinLength: boolean): TArray =>
     Type.Array(
         Type.Union([
             Type.Object({

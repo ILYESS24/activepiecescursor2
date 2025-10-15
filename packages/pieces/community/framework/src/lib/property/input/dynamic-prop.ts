@@ -6,7 +6,7 @@ import { PropertyContext } from "../../context";
 import { PropertyType } from "./property-type";
 import { JsonProperty } from "./json-property";
 import { ArrayProperty } from "./array-property";
-import { DropdownState, InputPropertyMap } from "..";
+import { InputPropertyMap } from "..";
 
 export const DynamicProp = Type.Union([
   ShortTextProperty,
@@ -18,10 +18,10 @@ export const DynamicProp = Type.Union([
 
 export type DynamicProp =
   | ShortTextProperty<boolean>
-  | StaticDropdownProperty<any, boolean>
+  | StaticDropdownProperty<Record<string, unknown>, boolean>
   | JsonProperty<boolean>
   | ArrayProperty<boolean>
-  | StaticMultiSelectDropdownProperty<any, boolean>;
+  | StaticMultiSelectDropdownProperty<Record<string, unknown>, boolean>;
 
 export const DynamicPropsValue = Type.Record(Type.String(), DynamicProp);
 

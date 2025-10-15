@@ -52,7 +52,7 @@ function removeLeavesInTopologicalOrder(json: Record<string, unknown>): Record<s
     return json as Record<string, StepOutput>
 }
 
-function traverseJsonAndConvertToNodes(root: unknown) {
+function traverseJsonAndConvertToNodes(root: unknown): BfsNode[] {
 
     const nodesQueue = new Queue<BfsNode>()
     nodesQueue.enqueue({ key: '', value: root, parent: { index: -1, value: {} }, depth: 0 })

@@ -4,7 +4,7 @@ import { flowStructureUtil } from '../util/flow-structure-util'
 import { MoveBranchRequest } from '.'
 
 
-const isIndexWithinBounds = (index: number, arrayLength: number) => index >= 0 && index < arrayLength
+const isIndexWithinBounds = (index: number, arrayLength: number): boolean => index >= 0 && index < arrayLength
 export function _moveBranch(flowVersion: FlowVersion, request: MoveBranchRequest): FlowVersion {
     return flowStructureUtil.transferFlow(flowVersion, (stepToUpdate) => {
         if (stepToUpdate.name !== request.stepName || stepToUpdate.type !== FlowActionType.ROUTER) {

@@ -29,7 +29,7 @@ export function insertAt<T>(array: T[], index: number, item: T): T[] {
 export function debounce<T>(func: (...args: T[]) => void, wait: number): (key?: string, ...args: T[]) => void {
     let timeout: NodeJS.Timeout
     let currentKey: string | undefined
-    return function (key?: string, ...args: T[]) {
+    return function (key?: string, ...args: T[]): void {
         const later = () => {
             func(...args)
         }
@@ -120,7 +120,7 @@ export function pickBy<T extends Record<string, unknown>>(
 }
 
 
-export function chunk<T>(records: T[], size: number) {
+export function chunk<T>(records: T[], size: number): T[][] {
     const chunks: T[][] = []
     for (let i = 0; i < records.length; i += size) {
         chunks.push(records.slice(i, i + size))

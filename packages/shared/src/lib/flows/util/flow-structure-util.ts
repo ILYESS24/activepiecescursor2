@@ -1,6 +1,6 @@
 import { isNil } from '../../common'
 import { ActivepiecesError, ErrorCode } from '../../common/activepieces-error'
-import { BranchCondition, BranchExecutionType, emptyCondition, FlowAction, FlowActionType, LoopOnItemsAction, RouterAction } from '../actions/action'
+import { Branch, BranchCondition, BranchExecutionType, emptyCondition, FlowAction, FlowActionType, LoopOnItemsAction, RouterAction } from '../actions/action'
 import { FlowVersion } from '../flow-version'
 import { FlowTrigger, FlowTriggerType } from '../triggers/trigger'
 
@@ -125,7 +125,7 @@ function getAllSteps(step: Step): Step[] {
 }
 
 
-const createBranch = (branchName: string, conditions: BranchCondition[][] | undefined) => {
+const createBranch = (branchName: string, conditions: BranchCondition[][] | undefined): Branch => {
     return {
         conditions: conditions ?? [[emptyCondition]],
         branchType: BranchExecutionType.CONDITION,
@@ -167,7 +167,7 @@ function isChildOf(parent: Step, childStepName: string): boolean {
     return false
 }
 
-const findUnusedNames = (source: FlowTrigger | string[], count = 1) => {
+const findUnusedNames = (source: FlowTrigger | string[], count = 1): string[] => {
     const names = Array.isArray(source) ? source : flowStructureUtil.getAllSteps(source).map((f) => f.name)
     const unusedNames = []
     for (let i = 1; i <= count; i++) {
@@ -178,7 +178,7 @@ const findUnusedNames = (source: FlowTrigger | string[], count = 1) => {
     return unusedNames
 }
 
-const findUnusedName = (source: FlowTrigger | string[]) => {
+const findUnusedName = (source: FlowTrigger | string[]): string => {
     const names = Array.isArray(source) ? source : flowStructureUtil.getAllSteps(source).map((f) => f.name)
     let index = 1
     let name = 'step_1'
@@ -228,17 +228,17 @@ function extractConnectionIds(flowVersion: FlowVersion): string[] {
 }
 
 function extractAgentIds(flowVersion: FlowVersion): string[] {
-    return flowStructureUtil.getAllSteps(flowVersion.trigger).map(step => getExternalAgentId(step)).filter(step => step !== null && step !== '')
+    return flowStructureUtil.getAllSteps(flowVersion.trigger).map(step => getExternalAgentId(step)).filter((step): step is string => step !== null && step !== '')
 }
 
-function getExternalAgentId(action: Step) {
+function getExternalAgentId(action: Step): string | null {
     if (isAgentPiece(action)) {
         return action.settings.input.agentId
     }
     return null
 }
 
-function isAgentPiece(action: Step) {
+function isAgentPiece(action: Step): boolean {
     return (
         action.type === FlowActionType.PIECE && action.settings.pieceName === AGENT_PIECE_NAME
     )

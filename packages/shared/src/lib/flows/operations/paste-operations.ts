@@ -25,7 +25,7 @@ export const _getOperationsForPaste = (
     actions: FlowAction[],
     flowVersion: FlowVersion,
     pastingDetails: PasteLocation,
-) => {
+): FlowOperationRequest[] => {
     const newNamesMap = addActionUtils.mapToNewNames(flowVersion, actions)
     const clonedActions: FlowAction[] = actions.map(action => flowStructureUtil.transferStep(action, (step: FlowAction) => {
         return addActionUtils.clone(step, newNamesMap)

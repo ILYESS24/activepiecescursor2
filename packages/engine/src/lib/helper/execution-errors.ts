@@ -15,7 +15,7 @@ export class ExecutionError extends Error {
     }
 }
 
-function formatMessage(message: string) {
+function formatMessage(message: string): string {
     return JSON.stringify({
         message,
     }, null, 2)

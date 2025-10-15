@@ -22,7 +22,7 @@ const OAuthProp = Type.Union([
 type OAuthProp =
   | ShortTextProperty<boolean>
   | SecretTextProperty<boolean>
-  | StaticDropdownProperty<any, true>;
+  | StaticDropdownProperty<Record<string, unknown>, true>;
 
 
 export const OAuth2Props = Type.Record(Type.String(), OAuthProp);
@@ -63,13 +63,13 @@ type OAuth2ExtraProps = {
 export const OAuth2PropertyValue = Type.Object({
   access_token: Type.String(),
   props: Type.Optional(OAuth2Props),
-  data: Type.Record(Type.String(), Type.Any())
+  data: Type.Record(Type.String(), Type.Unknown())
 })
 
-export type OAuth2PropertyValue<T extends OAuth2Props = any> = {
+export type OAuth2PropertyValue<T extends OAuth2Props = OAuth2Props> = {
   access_token: string;
   props?: OAuthPropsValue<T>;
-  data: Record<string, any>;
+  data: Record<string, unknown>;
 };
 
 export const OAuth2Property = Type.Composite([

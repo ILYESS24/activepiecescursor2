@@ -19,7 +19,7 @@ export const UserInvitation = Type.Object({
     status: Type.Enum(InvitationStatus),
     type: Type.Enum(InvitationType),
     platformId: Type.String(),
-    platformRole: NullableEnum(Type.Enum(PlatformRole)),
+    platformRole: Nullable(Type.Enum(PlatformRole)),
     projectId: Nullable(Type.String()),
     projectRoleId: Nullable(Type.String()),
     projectRole: Nullable(ProjectRole),

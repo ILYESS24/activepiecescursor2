@@ -12,7 +12,7 @@ export class DelegatingAuthenticationConverter
 {
   private readonly converters: Record<
     AuthenticationType,
-    AuthenticationConverter<any>
+    AuthenticationConverter<Authentication>
   >;
 
   constructor(

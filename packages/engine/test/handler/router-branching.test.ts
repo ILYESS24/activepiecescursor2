@@ -1,9 +1,16 @@
-import { BranchCondition, BranchOperator, FlowAction, RouterExecutionType } from '@activepieces/shared'
+import { BranchOperator, FlowAction, RouterExecutionType } from '@activepieces/shared'
 import { ExecutionVerdict, FlowExecutorContext } from '../../src/lib/handler/context/flow-execution-context'
 import { flowExecutor } from '../../src/lib/handler/flow-executor'
 import { buildCodeAction, buildPieceAction, buildRouterWithOneCondition, generateMockEngineConstants } from './test-helper'
 
-function executeRouterActionWithOneCondition(children: FlowAction[], conditions: (BranchCondition | null)[], executionType: RouterExecutionType): Promise<FlowExecutorContext> {
+type SimpleBranchCondition = {
+    operator: BranchOperator
+    firstValue: string
+    secondValue?: string
+    caseSensitive?: boolean
+}
+
+function executeRouterActionWithOneCondition(children: FlowAction[], conditions: (SimpleBranchCondition | null)[], executionType: RouterExecutionType): Promise<FlowExecutorContext> {
     return flowExecutor.execute({
         action: buildRouterWithOneCondition({
             children,

@@ -32,7 +32,7 @@ export type WebhookRenewConfiguration = Static<typeof WebhookRenewConfiguration>
 
 export interface WebhookResponse {
   status: number,
-  body?: any,
+  body?: Record<string, unknown> | string,
   headers?: Record<string, string>
 }
 
@@ -102,8 +102,8 @@ export class ITrigger<
 }
 
 export type Trigger<
-  PieceAuth extends PieceAuthProperty = any,
-  TriggerProps extends InputPropertyMap = any,
+  PieceAuth extends PieceAuthProperty = PieceAuthProperty,
+  TriggerProps extends InputPropertyMap = InputPropertyMap,
   S extends TriggerStrategy = TriggerStrategy,
 > = ITrigger<S, PieceAuth, TriggerProps>
 

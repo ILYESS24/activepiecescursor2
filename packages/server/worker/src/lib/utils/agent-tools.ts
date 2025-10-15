@@ -1,8 +1,11 @@
 import { Agent, agentbuiltInToolsNames, AgentOutputFieldType, AgentOutputType, isNil, McpWithTools } from '@activepieces/shared'
-import { experimental_createMCPClient, tool } from 'ai'
+import { experimental_createMCPClient, tool, type Tool } from 'ai'
 import { z, ZodRawShape, ZodSchema } from 'zod'
 
-export const agentTools = async (params: AgentToolsParams) => {
+export const agentTools = async (params: AgentToolsParams): Promise<{
+    tools: () => Promise<Record<string, Tool>>
+    close: () => Promise<void>
+}> => {
     const mcpClient = await getMcpClient(params)
     const builtInTools = await buildInternalTools(params)
     const mcpTools = isNil(mcpClient) ? {} : await mcpClient.tools()

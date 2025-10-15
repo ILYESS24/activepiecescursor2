@@ -78,7 +78,7 @@ export function createCustomApiCallAction({
   baseUrl: (auth?: unknown) => string;
   authMapping?: (
     auth: unknown,
-    propsValue: StaticPropsValue<any>
+    propsValue: StaticPropsValue<Record<string, unknown>>
   ) => Promise<HttpHeaders | QueryParams>;
   //   add description as a parameter that can be null
   description?: string | null;

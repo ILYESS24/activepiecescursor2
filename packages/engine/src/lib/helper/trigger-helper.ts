@@ -19,7 +19,7 @@ type Listener = {
 }
 
 export const triggerHelper = {
-    async executeOnStart(trigger: FlowTrigger, constants: EngineConstants, payload: unknown) {
+    async executeOnStart(trigger: FlowTrigger, constants: EngineConstants, payload: unknown): Promise<TriggerResult> {
         const { pieceName, pieceVersion, triggerName, input, propertySettings } = (trigger as PieceTrigger).settings
         assertNotNullOrUndefined(triggerName, 'triggerName is required')
         const { pieceTrigger, processedInput } = await prepareTriggerExecution({
@@ -96,7 +96,7 @@ export const triggerHelper = {
                     appListeners.push({ events, identifierValue, identifierKey })
                 },
             },
-            setSchedule(request: ScheduleOptions) {
+            setSchedule(request: ScheduleOptions): void {
                 if (!isValidCron(request.cronExpression)) {
                     throw new Error(`Invalid cron expression: ${request.cronExpression}`)
                 }
@@ -172,7 +172,7 @@ export const triggerHelper = {
                             ...context,
                             files: createFilesService({
                                 apiUrl: constants.internalApiUrl,
-                                engineToken: params.engineToken!,
+                                engineToken: params.engineToken,
                                 stepName: triggerName,
                                 flowId: params.flowVersion.flowId,
                             }),
@@ -225,7 +225,7 @@ export const triggerHelper = {
                         ...context,
                         files: createFilesService({
                             apiUrl: constants.internalApiUrl,
-                            engineToken: params.engineToken!,
+                            engineToken: params.engineToken,
                             flowId: params.flowVersion.flowId,
                             stepName: triggerName,
                         }),
@@ -253,7 +253,7 @@ type ExecuteTriggerParams = {
     constants: EngineConstants
 }
 
-async function prepareTriggerExecution({ pieceName, pieceVersion, triggerName, input, propertySettings, projectId, apiUrl, engineToken, pieceSource }: PrepareTriggerExecutionParams) {
+async function prepareTriggerExecution({ pieceName, pieceVersion, triggerName, input, propertySettings, projectId, apiUrl, engineToken, pieceSource }: PrepareTriggerExecutionParams): Promise<{ piece: Piece, pieceTrigger: Trigger, processedInput: StaticPropsValue<InputPropertyMap> }> {
     const { piece, pieceTrigger } = await pieceLoader.getPieceAndTriggerOrThrow({
         pieceName,
         pieceVersion,

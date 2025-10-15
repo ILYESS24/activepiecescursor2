@@ -4,7 +4,22 @@
   "overrides": [
     {
       "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
-      "rules": {}
+      "rules": {
+        "@nx/enforce-module-boundaries": [
+          "error",
+          {
+            "enforceBuildableLibDependency": true,
+            "allow": ["clarifai-nodejs-grpc", "clarifai-nodejs-grpc/proto/clarifai/api/resources_pb", "clarifai-nodejs-grpc/proto/clarifai/api/service_grpc_pb", "clarifai-nodejs-grpc/proto/clarifai/api/service_pb"],
+            "allowCircularSelfDependency": true,
+            "depConstraints": [
+              {
+                "sourceTag": "*",
+                "onlyDependOnLibsWithTags": ["*"]
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "files": ["*.ts", "*.tsx"],

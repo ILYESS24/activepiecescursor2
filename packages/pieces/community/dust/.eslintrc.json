@@ -13,7 +13,22 @@
         "*.js",
         "*.jsx"
       ],
-      "rules": {},
+      "rules": {
+        "@nx/enforce-module-boundaries": [
+          "error",
+          {
+            "enforceBuildableLibDependency": true,
+            "allow": ["@dust-tt/client"],
+            "allowCircularSelfDependency": true,
+            "depConstraints": [
+              {
+                "sourceTag": "*",
+                "onlyDependOnLibsWithTags": ["*"]
+              }
+            ]
+          }
+        ]
+      },
         "extends": [
         "plugin:prettier/recommended"
         ],

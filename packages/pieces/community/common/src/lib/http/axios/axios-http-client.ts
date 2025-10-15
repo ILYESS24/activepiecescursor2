@@ -18,7 +18,7 @@ export class AxiosHttpClient extends BaseHttpClient {
     super(baseUrl, authenticationConverter);
   }
 
-  async sendRequest<ResponseBody extends HttpMessageBody = any>(
+  async sendRequest<ResponseBody extends HttpMessageBody = HttpMessageBody>(
     request: HttpRequest<HttpRequestBody>,
     axiosClient?: AxiosInstance
   ): Promise<HttpResponse<ResponseBody>> {

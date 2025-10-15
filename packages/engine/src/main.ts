@@ -30,7 +30,7 @@ async function executeFromSocket(operation: EngineOperation, operationType: Engi
     }))
 }
 
-function setupSocket() {
+function setupSocket(): void {
     assertNotNullOrUndefined(WORKER_ID, 'WORKER_ID')
 
     socket = new WebSocket(WS_URL, {
@@ -41,7 +41,7 @@ function setupSocket() {
 
     // Redirect console.log/error to socket
     const originalLog = console.log
-    console.log = function (...args) {
+    console.log = function (...args): void {
         const engineStdout: EngineStdout = {
             message: args.join(' ') + '\n',
         }
@@ -53,7 +53,7 @@ function setupSocket() {
     }
 
     const originalError = console.error
-    console.error = function (...args) {
+    console.error = function (...args): void {
         const engineStderr: EngineStderr = {
             message: args.join(' ') + '\n',
         }
@@ -97,7 +97,7 @@ if (!isNil(WORKER_ID)) {
 process.on('uncaughtException', (error) => sendToErrorSocket(error))
 process.on('unhandledRejection', (reason) => sendToErrorSocket(reason))
 
-function sendToErrorSocket(error: unknown) {
+function sendToErrorSocket(error: unknown): void {
     if (socket && socket.readyState === WebSocket.OPEN) {
         const engineStderr: EngineStderr = {
             message: inspect(error),

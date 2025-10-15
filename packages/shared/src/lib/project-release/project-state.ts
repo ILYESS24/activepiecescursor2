@@ -55,8 +55,8 @@ export const TableState = Type.Object({
     name: Type.String(),
     externalId: Type.String(),
     fields: Type.Array(FieldState),
-    status: NullableEnum(Type.Enum(TableAutomationStatus)),
-    trigger: NullableEnum(Type.Enum(TableAutomationTrigger)),
+    status: Nullable(Type.Enum(TableAutomationStatus)),
+    trigger: Nullable(Type.Enum(TableAutomationTrigger)),
 })
 export type TableState = Static<typeof TableState>
 

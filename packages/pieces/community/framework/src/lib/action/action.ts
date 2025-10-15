@@ -48,13 +48,13 @@ export class IAction<PieceAuth extends PieceAuthProperty, ActionProps extends In
 }
 
 export type Action<
-  PieceAuth extends PieceAuthProperty = any,
-  ActionProps extends InputPropertyMap = any,
+  PieceAuth extends PieceAuthProperty = PieceAuthProperty,
+  ActionProps extends InputPropertyMap = InputPropertyMap,
 > = IAction<PieceAuth, ActionProps>
 
 export const createAction = <
   PieceAuth extends PieceAuthProperty = PieceAuthProperty,
-  ActionProps extends InputPropertyMap = any
+  ActionProps extends InputPropertyMap = InputPropertyMap
 >(
   params: CreateActionParams<PieceAuth, ActionProps>,
 ) => {

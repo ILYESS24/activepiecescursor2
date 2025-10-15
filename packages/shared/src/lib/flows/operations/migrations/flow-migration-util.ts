@@ -5,7 +5,7 @@ import { flowStructureUtil } from '../../util/flow-structure-util'
 
 
 export const flowMigrationUtil = {
-    pinPieceToVersion(flowVersion: FlowVersion, pieceName: string, pieceVersion: string) {
+    pinPieceToVersion(flowVersion: FlowVersion, pieceName: string, pieceVersion: string): FlowVersion {
         const newVersion = flowStructureUtil.transferFlow(flowVersion, (step) => {
             if ((step.type === FlowActionType.PIECE || step.type === FlowTriggerType.PIECE) && step.settings.pieceName === pieceName) {
                 return {

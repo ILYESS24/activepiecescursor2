@@ -17,8 +17,7 @@ export const Nullable = <T extends TSchema>(schema: T) => Type.Optional(Type.Uns
     ...schema, nullable: true,
 }))
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function NullableEnum<T extends TEnum<any>>(schema: T) {
+export function NullableEnum<T extends TEnum<Record<string, unknown>>>(schema: T): TSchema {
     const values = schema.anyOf.map(f => f.const)
     return Type.Optional(Type.Unsafe<Static<T> | null>({ type: 'string', enum: values, nullable: true }))
 }

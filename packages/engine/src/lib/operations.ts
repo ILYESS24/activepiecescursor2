@@ -60,12 +60,12 @@ const executieSingleStepOrFlowOperation = async (input: ExecuteFlowOperation): P
         const testContext = await testExecutionContext.stateFromFlowVersion({
             apiUrl: input.internalApiUrl,
             flowVersion: input.flowVersion,
-            excludedStepName: input.stepNameToTest!,
+            excludedStepName: input.stepNameToTest ?? '',
             projectId: input.projectId,
             engineToken: input.engineToken,
             sampleData: input.sampleData,
         })
-        const step = flowStructureUtil.getActionOrThrow(input.stepNameToTest!, input.flowVersion.trigger)
+        const step = flowStructureUtil.getActionOrThrow(input.stepNameToTest ?? '', input.flowVersion.trigger)
         return flowExecutor.execute({
             action: step,
             executionState: await getFlowExecutionState(input, testContext),
@@ -118,7 +118,7 @@ async function executeActionForTool(input: ExecuteToolOperation): Promise<Execut
 }
 
 
-function cleanSampleData(stepOutput: StepOutput) {
+function cleanSampleData(stepOutput: StepOutput): unknown {
     if (stepOutput.status === StepOutputStatus.FAILED) {
         return stepOutput.errorMessage
     }

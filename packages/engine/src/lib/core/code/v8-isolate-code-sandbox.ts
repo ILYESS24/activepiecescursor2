@@ -6,7 +6,7 @@ const ONE_HUNDRED_TWENTY_EIGHT_MEGABYTES = 128
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 // Check this https://github.com/laverdet/isolated-vm/issues/258#issuecomment-2134341086
 let ivmCache: any
-const getIvm = () => {
+const getIvm = (): typeof import('isolated-vm') => {
     if (!ivmCache) {
         ivmCache = require('isolated-vm')
     }

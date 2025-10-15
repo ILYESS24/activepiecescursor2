@@ -4,7 +4,7 @@ import { HttpHeaders } from './http-headers';
 import { Authentication } from '../../authentication';
 import { HttpRequestBody } from './http-request-body';
 
-export type HttpRequest<RequestBody extends HttpRequestBody = any> = {
+export type HttpRequest<RequestBody extends HttpRequestBody = HttpRequestBody> = {
   method: HttpMethod;
   url: string;
   body?: RequestBody | undefined;
