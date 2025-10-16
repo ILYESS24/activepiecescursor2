@@ -57,6 +57,16 @@ Railway détectera automatiquement :
 - `nixpacks.toml` pour la configuration de build
 - `railway.json` pour les paramètres de déploiement
 
+**Options Docker :**
+- `Dockerfile.railway` - Version optimisée avec cache mounts
+- `Dockerfile.railway.simple` - Version simple sans cache mounts
+
+Si vous rencontrez des erreurs avec les cache mounts, utilisez la version simple :
+```bash
+# Renommez le fichier
+mv Dockerfile.railway.simple Dockerfile
+```
+
 ### 5. Déploiement
 
 1. Railway commencera automatiquement le build

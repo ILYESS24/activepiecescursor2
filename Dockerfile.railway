@@ -11,8 +11,9 @@ COPY package*.json ./
 COPY nx.json ./
 COPY tsconfig.base.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+# Install dependencies with cache mount
+RUN --mount=type=cache,target=/root/.npm,id=npm-cache \
+    npm ci --only=production
 
 # Build the application
 FROM base AS builder
@@ -20,8 +21,9 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Build all packages
-RUN npm run build
+# Build all packages with cache mount
+RUN --mount=type=cache,target=/app/.nx,id=nx-cache \
+    npm run build
 
 # Production image
 FROM base AS runner
